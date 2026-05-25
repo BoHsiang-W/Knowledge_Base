@@ -1,0 +1,55 @@
+version: 1
+
+paths:
+  kb_root: "."
+  notes_inbox: "notes/inbox"
+  notes_permanent: "notes/permanent"
+  pdf_inbox: "pdfs/inbox"
+  pdf_processed: "pdfs/processed"
+  extracted_text: "extracted/text"
+  extracted_metadata: "extracted/metadata"
+  extracted_chunks: "extracted/chunks"
+
+naming:
+  pdf_filename_pattern: "{date}_{author}_{title}_{id}.pdf"
+  date_format: "%Y%m%d"
+  normalize_lowercase: true
+  replace_spaces_with: "_"
+
+ingestion:
+  mime_allowlist:
+    - application/pdf
+  max_upload_mb: 50
+  queue_backend: inmemory
+  hash_algorithm: sha256
+
+extraction:
+  native_text_first: true
+  ocr_enabled: true
+  ocr_languages:
+    - eng
+  min_chars_per_page: 80
+  fallback_page_ratio: 0.4
+  remove_repeated_headers_footers: true
+  normalize_whitespace: true
+
+chunking:
+  strategy: token-ish
+  chunk_size_chars: 1400
+  chunk_overlap_chars: 200
+  preserve_page_boundaries: true
+  citation_fields:
+    - pdf_id
+    - page
+    - section
+    - chunk_id
+
+embeddings:
+  provider: openai
+  model: text-embedding-3-large
+  vector_size: 3072
+
+indexing:
+  qdrant_collection: kb_chunks_v1
+  distance: Cosine
+  deterministic_point_id: "{pdf_id}:{page}:{chunk_id}"

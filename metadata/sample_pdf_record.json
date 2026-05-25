@@ -1,0 +1,17 @@
+{
+  "pdf_id": "pdf-1234abcd5678",
+  "file_name": "20260523_author_example_pdf-1234abcd5678.pdf",
+  "file_hash_sha256": "d2c9d9c1c4ef01a9bc84f8b7ac3fe80f67f2f83fe7bb982df67d3c6b8d6e0f11",
+  "mime_type": "application/pdf",
+  "ingest_status": "completed",
+  "tags": ["example", "bootstrap"],
+  "extracted_at": "2026-05-23T10:15:00Z",
+  "ocr_audit": {
+    "enabled": true,
+    "min_chars_per_page": 80,
+    "fallback_ratio_threshold": 0.4,
+    "low_text_pages": [5, 6],
+    "low_text_ratio": 0.33,
+    "ocr_triggered": true
+  }
+}

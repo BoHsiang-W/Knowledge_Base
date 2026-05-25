@@ -1,0 +1,13 @@
+fastapi==0.128.5
+uvicorn[standard]==0.40.0
+pydantic==2.12.5
+pydantic-settings==2.14.1
+python-multipart==0.0.22
+qdrant-client==1.18.0
+openai==2.38.0
+httpx==0.28.1
+pypdf==6.7.0
+pdf2image==1.17.0
+pytesseract==0.3.13
+PyYAML==6.0.3
+open-webui==0.8.8

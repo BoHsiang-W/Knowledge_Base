@@ -1,0 +1,80 @@
+version: 1
+ids:
+  note_id_pattern: "^note-[0-9]{8}-[a-z0-9-]+$"
+  pdf_id_pattern: "^pdf-[a-f0-9]{12}$"
+
+note:
+  required:
+    - note_id
+    - title
+    - created_at
+    - updated_at
+    - tags
+    - source_refs
+  fields:
+    note_id:
+      type: string
+      pattern: "^note-[0-9]{8}-[a-z0-9-]+$"
+    title:
+      type: string
+      min_length: 3
+    created_at:
+      type: datetime
+    updated_at:
+      type: datetime
+    tags:
+      type: array[string]
+    links:
+      type: array[string]
+    source_refs:
+      type: array[object]
+      item_required:
+        - pdf_id
+        - page
+        - chunk_id
+
+pdf_record:
+  required:
+    - pdf_id
+    - file_name
+    - file_hash_sha256
+    - mime_type
+    - ingest_status
+    - extracted_at
+    - ocr_audit
+  fields:
+    pdf_id:
+      type: string
+      pattern: "^pdf-[a-f0-9]{12}$"
+    file_name:
+      type: string
+    file_hash_sha256:
+      type: string
+      pattern: "^[a-f0-9]{64}$"
+    mime_type:
+      type: string
+      enum: ["application/pdf"]
+    ingest_status:
+      type: string
+      enum: ["queued", "processing", "completed", "failed"]
+    tags:
+      type: array[string]
+    extracted_at:
+      type: datetime
+    ocr_audit:
+      type: object
+      required:
+        - enabled
+        - min_chars_per_page
+        - fallback_ratio_threshold
+        - low_text_pages
+        - low_text_ratio
+        - ocr_triggered
+
+relationships:
+  note_source_ref:
+    note.source_refs[].pdf_id: pdf_record.pdf_id
+  citation_trace:
+    chunk.payload.pdf_id: pdf_record.pdf_id
+    chunk.payload.page: integer
+    chunk.payload.chunk_id: string

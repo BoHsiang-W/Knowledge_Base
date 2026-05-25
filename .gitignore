@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.webui_secret_key
+open-webui/
+
+# Runtime/generated artifacts
+indexes/qdrant/
+indexes/cache/
+extracted/text/
+extracted/metadata/
+extracted/chunks/
+pdfs/inbox/
+pdfs/quarantine/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.vscode/
